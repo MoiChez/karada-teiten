@@ -1,0 +1,130 @@
+/* 動画を重ねる画面の、再生の部品（player.mjs が作る要素）の見た目。アプリの色と大きさに合わせる。.ovl の中だけに効く */
+.ovl [hidden] {
+  display: none !important;
+}
+.ovl .ovl-player {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ovl .ovl-player > * {
+  min-width: 0;
+}
+.ovl .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.ovl .inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+.ovl .inline input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-ink);
+}
+.ovl input[type='range'] {
+  accent-color: var(--color-measure);
+}
+.ovl .ovl-player select {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+.ovl .muted {
+  color: var(--color-ink-3);
+}
+.ovl .small {
+  font-size: 0.875rem;
+}
+.ovl .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgb(16 40 47 / 0.25);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.ovl .btn[aria-pressed='true'] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+.ovl .btn.primary {
+  background: var(--color-level);
+  border-color: transparent;
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.ovl .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ovl .btn.onDark {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+.ovl a[download] {
+  color: var(--color-measure);
+  font-weight: 500;
+  text-decoration: underline;
+}
+.ovl .stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0d121b;
+}
+.ovl .stage:not(.full) {
+  margin-inline: -16px;
+}
+.ovl .stage canvas {
+  display: block;
+}
+.ovl .stage.full {
+  gap: 12px;
+  padding: 12px;
+}
+.ovl .fullbar {
+  color: #fff;
+}
+.ovl .legend {
+  font-size: 0.875rem;
+}
+.ovl .legend .inline {
+  min-height: 0;
+}
+.ovl .pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #0d121b;
+  background: radial-gradient(circle, #fff 0 2px, #0d121b 2px 4px, #fff 4px 6px);
+}
+.ovl .seek {
+  width: 100%;
+  min-height: 32px;
+}
+/* 漕手を囲む四角をなぞる絵 */
+.ovl .pick {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none;
+}

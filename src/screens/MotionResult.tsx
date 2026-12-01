@@ -1,7 +1,7 @@
 // 動きの一覧と結果。結果は、上に動画・3D・再生の操作（画面の上に留まる）、下に開いたり閉じたりする項目（数値・グラフ・書き出しなど）
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router'
-import { ChevronRight, Columns2, Download, PencilRuler, Redo2, Trash2, Undo2, Video } from 'lucide-react'
+import { ChevronRight, Columns2, Download, Layers, PencilRuler, Redo2, Trash2, Undo2, Video } from 'lucide-react'
 import {
   MOTION_KIND_LIST,
   PROFILES,
@@ -80,6 +80,9 @@ export function MotionList() {
           {PROFILES[k].label}を撮る
         </ButtonLink>
       ))}
+      <ButtonLink to="/motion/overlay" variant="quiet" block icon={<Layers aria-hidden className="size-5" />}>
+        ローイングの動画を 2 つ重ねる
+      </ButtonLink>
     </div>
   )
   return (
@@ -309,6 +312,11 @@ function MotionResultBody({ rec: saved, prev, video, sex }: { rec: MotionRecord;
   const leadFolds = (
     <>
       <Fold title="平均" hint={prev ? '前回との差つき' : undefined}>
+        {rec.kind === 'erg' && video && (
+          <ButtonLink to={`/motion/overlay?a=${rec.id}${prev ? `&b=${prev.id}` : ''}`} variant="secondary" block className="mb-2" icon={<Layers aria-hidden className="size-5" />}>
+            ほかの動画と重ねる
+          </ButtonLink>
+        )}
         {prev ? (
           <>
             <ButtonLink to={`/motion/compare?a=${prev.id}&b=${rec.id}`} variant="secondary" block className="mb-1" icon={<Columns2 aria-hidden className="size-5" />}>

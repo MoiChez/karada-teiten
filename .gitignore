@@ -5,6 +5,8 @@ dev-dist
 .DS_Store
 # MediaPipe の WASM は node_modules からビルド時にコピーする
 public/mediapipe
+# onnxruntime-web の部品（動画を重ねる画面の推論に使う）も node_modules からビルド時にコピーする
+public/vendor
 .vite
 coverage
 # 開発時の確認用の動画など（配信しない）

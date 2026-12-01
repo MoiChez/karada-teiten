@@ -89,6 +89,7 @@ npm run typecheck
 src/domain    計算ロジック（純粋関数、テスト対象）
 src/pose      MediaPipe と画像処理
 src/data      IndexedDB（Dexie）とエクスポート / インポート
+src/overlay   動画を重ねる（ローイング）の計算・描き方・再生（src/overlay/README.md）
 src/state     画面をまたぐ状態（Zustand）
 src/components 共通 UI・骨格表示・補正エディタ
 src/screens   画面

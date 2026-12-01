@@ -5,7 +5,7 @@
   "type": "module",
   "description": "姿勢分析 × 運動 × 継続支援アプリ（端末内処理・MediaPipe）",
   "scripts": {
-    "prepare-assets": "node scripts/copy-mediapipe.mjs",
+    "prepare-assets": "node scripts/copy-mediapipe.mjs && node scripts/copy-ort.mjs",
     "predev": "npm run prepare-assets",
     "dev": "vite",
     "dev:host": "vite --host",

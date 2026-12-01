@@ -29,6 +29,7 @@ import { MotionCompare } from './screens/MotionCompare'
 
 // 3D は重いので必要になった時に読み込む
 const View3D = lazy(() => import('./screens/View3D'))
+const MotionOverlay = lazy(() => import('./screens/MotionOverlay').then((m) => ({ default: m.MotionOverlay })))
 
 function WithNav({ children }: { children: ReactNode }) {
   return (
@@ -90,6 +91,7 @@ export function App() {
             <Route path="/motion" element={<WithNav><MotionList /></WithNav>} />
             <Route path="/motion/capture" element={<MotionCapture />} />
             <Route path="/motion/compare" element={<MotionCompare />} />
+            <Route path="/motion/overlay" element={<MotionOverlay />} />
             <Route path="/motion/:id" element={<MotionResult />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/settings/status" element={<Status />} />
